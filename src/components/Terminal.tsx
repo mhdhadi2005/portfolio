@@ -102,7 +102,7 @@ export default function Terminal() {
     loadBtc();
     if (greeted.current) return;
     greeted.current = true;
-    print("hadi-sh · a real shell in your browser: mini Redis, live BTC backtester and more", "amber");
+    print("hadi-sh, a real shell in your browser: mini Redis, live BTC backtester and more", "amber");
     print("Type help, or tap a command below.", "dim");
   }, [print]);
 
@@ -451,7 +451,7 @@ export default function Terminal() {
           <span className="size-2.5 bg-amber" />
           <span className="size-2.5 bg-mint" />
         </div>
-        <p className="truncate font-pixel text-[10px] text-fg-faint uppercase">hadi@manipal: ~ · try me</p>
+        <p className="truncate font-mono text-[11px] text-fg-faint">hadi@manipal: ~</p>
         <span className={`size-2 ${busy ? "bg-amber blink" : "bg-mint"}`} aria-hidden="true" />
       </div>
       <div

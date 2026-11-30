@@ -146,16 +146,9 @@ a {
 }
 
 /* Reveal-on-scroll: content steps in, pixel style */
+/* Sections no longer fade in on scroll (unslop: motion that explains nothing) */
 .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 420ms steps(6),
-    transform 420ms steps(6);
-}
-.reveal.is-in {
   opacity: 1;
-  transform: none;
 }
 
 .blink {

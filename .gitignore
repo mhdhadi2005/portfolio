@@ -4,3 +4,6 @@ dist
 .claude
 *.tsbuildinfo
 .env*
+
+# Private J-1 application documents (never deploy)
+j1-applications/

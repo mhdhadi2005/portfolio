@@ -45,11 +45,10 @@ export function Section({ id, children, tone = "", className = "" }: { id: strin
   );
 }
 
-export function SectionHeader({ index, title, children }: { index: string; title: string; children?: ReactNode }) {
+export function SectionHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <Reveal className="mb-10 sm:mb-12">
-      <p className="font-pixel text-xs text-mint">{index}</p>
-      <h2 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">{title}</h2>
+      <h2 className="font-display text-4xl font-semibold sm:text-5xl">{title}</h2>
       {children && <p className="mt-4 max-w-2xl text-lg text-fg-dim">{children}</p>}
     </Reveal>
   );

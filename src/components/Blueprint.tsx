@@ -44,7 +44,7 @@ export default function Blueprint() {
     <div>
       <Reveal className="pixel-box overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line px-4 py-2 font-mono text-[11px] text-fg-faint">
-          <span>#44 · x-ray · systems → {cfg.stackTitle.toLowerCase()}</span>
+          <span>#44 in x-ray</span>
           <span className="hidden sm:inline">pick a system below</span>
         </div>
         <div
@@ -94,7 +94,7 @@ export default function Blueprint() {
                 className="pixel-box block h-full w-full cursor-pointer p-5 text-left transition-shadow sm:p-6"
                 style={on ? { boxShadow: `inset 0 0 0 2px ${GLOW[z]}` } : undefined}
               >
-                <p className="flex items-center gap-2 font-pixel text-[10px] uppercase" style={{ color: GLOW[z] }}>
+                <p className="flex items-center gap-2 font-display text-sm" style={{ color: GLOW[z] }}>
                   <span className="size-2" style={{ background: GLOW[z], opacity: on ? 1 : 0.4 }} />
                   {g.part}
                 </p>

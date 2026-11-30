@@ -104,7 +104,7 @@ export default function StartLights() {
         state: "ok",
         text: r.improved
           ? `P${r.rank} of ${r.total} on the global board`
-          : `Your best ${secs(r.best)} stands · P${r.rank} of ${r.total}`,
+          : `Your best ${secs(r.best)} stands, P${r.rank} of ${r.total}`,
       });
     } catch (err) {
       setSent({ state: "error", text: err instanceof Error ? err.message : "Couldn't submit right now" });
@@ -115,7 +115,7 @@ export default function StartLights() {
 
   const message =
     phase === "idle"
-      ? "F1 reaction test · tap to start, tap again when the lights go out"
+      ? "F1 reaction test: tap to start, then tap the moment the lights go out"
       : phase === "arming" || phase === "hold"
         ? "Wait for it…"
         : phase === "go"
@@ -123,7 +123,7 @@ export default function StartLights() {
           : phase === "jump"
             ? "Jump start! That's a penalty. Click to try again."
             : result !== null
-              ? `${(result / 1000).toFixed(3)}s · ${verdict(result)}`
+              ? `${(result / 1000).toFixed(3)}s. ${verdict(result)}`
               : "";
 
   return (
@@ -183,10 +183,10 @@ export default function StartLights() {
         </p>
       )}
 
-      <div className="mt-1.5 flex items-center justify-between gap-2 font-pixel text-[10px] text-fg-faint uppercase">
-        <span>{best !== null ? `Your best · ${(best / 1000).toFixed(3)}s` : "No time yet"}</span>
-        <button type="button" onClick={() => window.dispatchEvent(new Event("leaderboard:open"))} className="cursor-pointer text-amber uppercase hover:underline">
-          Leaderboard ↗
+      <div className="mt-1.5 flex items-center justify-between gap-2 font-display text-sm text-fg-faint">
+        <span>{best !== null ? `Your best ${(best / 1000).toFixed(3)}s` : "No time yet"}</span>
+        <button type="button" onClick={() => window.dispatchEvent(new Event("leaderboard:open"))} className="cursor-pointer text-amber hover:underline">
+          Leaderboard
         </button>
       </div>
     </div>

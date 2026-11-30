@@ -33,7 +33,7 @@ function highlight(code: string, lang: string): ReactNode[] {
 }
 
 /** Covers the media with pixel blocks, then clears them in random order. */
-function useDissolve(trigger: unknown) {
+export function useDissolve(trigger: unknown) {
   const ref = useRef<HTMLCanvasElement>(null);
   const seen = useRef(false);
   useEffect(() => {
@@ -41,6 +41,7 @@ function useDissolve(trigger: unknown) {
     if (!cv) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+    let fallback = 0;
     const play = () => {
       const rect = cv.getBoundingClientRect();
       const cell = 12;
@@ -60,6 +61,13 @@ function useDissolve(trigger: unknown) {
         if (t < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
+      // If animation frames are throttled or paused (background tab, low-power mode),
+      // never leave the image covered: wipe the cover regardless after a beat.
+      window.clearTimeout(fallback);
+      fallback = window.setTimeout(() => {
+        cancelAnimationFrame(raf);
+        g.clearRect(0, 0, cols, rows);
+      }, 800);
     };
     if (seen.current) play();
     else {
@@ -74,9 +82,13 @@ function useDissolve(trigger: unknown) {
       return () => {
         io.disconnect();
         cancelAnimationFrame(raf);
+        window.clearTimeout(fallback);
       };
     }
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(fallback);
+    };
   }, [trigger]);
   return ref;
 }

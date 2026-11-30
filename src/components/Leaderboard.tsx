@@ -55,7 +55,7 @@ export default function Leaderboard() {
                   <span className="flex items-center gap-3">
                     <span className="w-6 text-right tabular-nums text-fg-faint">{i + 1}</span>
                     <span className="text-fg">{e.name}</span>
-                    {mine && <span className="font-pixel text-[9px] uppercase">you</span>}
+                    {mine && <span className="font-display text-xs">you</span>}
                   </span>
                   <span className="tabular-nums">{secs(e.ms)}</span>
                 </li>
@@ -64,8 +64,8 @@ export default function Leaderboard() {
           </ol>
         )}
         {board && board.total > 0 && (
-          <p className="mt-3 font-pixel text-[10px] text-fg-faint uppercase">
-            {board.total} driver{board.total === 1 ? "" : "s"} on the board · best time per name
+          <p className="mt-3 font-display text-sm text-fg-faint">
+            {board.total} driver{board.total === 1 ? "" : "s"} on the board, best time per name
           </p>
         )}
       </div>

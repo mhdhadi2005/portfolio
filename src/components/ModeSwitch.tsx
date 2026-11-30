@@ -15,14 +15,11 @@ export function ModeSwitch({ compact = false }: { compact?: boolean }) {
             role="radio"
             aria-checked={on}
             onClick={() => setMode(m)}
-            className={`pixel-notch flex cursor-pointer items-center gap-1.5 font-pixel uppercase transition-colors ${
-              compact ? "px-2 py-1.5 text-[10px]" : "px-2.5 py-1.5 text-[10px] sm:text-[11px]"
+            className={`pixel-notch flex cursor-pointer items-center font-display transition-colors ${
+              compact ? "px-2.5 py-1 text-sm" : "px-3 py-1.5 text-sm"
             } ${on ? "text-ink" : "bg-bg text-fg-dim hover:text-fg"}`}
             style={on ? { background: MODES[m].accent } : undefined}
           >
-            <span aria-hidden="true" className="font-mono text-[11px] normal-case">
-              {MODES[m].glyph}
-            </span>
             {MODES[m].label}
           </button>
         );
@@ -48,11 +45,11 @@ export function ModeDock() {
 
   return (
     <div
-      className={`fixed bottom-4 left-1/2 z-40 -translate-x-1/2 transition-all duration-300 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
+      className={`fixed bottom-4 left-1/2 z-40 -translate-x-1/2 transition-[opacity,transform] duration-300 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
       aria-hidden={!show}
     >
       <div className="pixel-box flex items-center gap-2 bg-ink/95 px-2 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-sm">
-        <span className="hidden pl-1 font-pixel text-[9px] text-fg-faint uppercase sm:inline">View as</span>
+        <span className="hidden pl-1 font-display text-sm text-fg-faint sm:inline">View as</span>
         <ModeSwitch compact />
       </div>
     </div>

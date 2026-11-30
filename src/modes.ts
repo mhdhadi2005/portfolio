@@ -13,7 +13,6 @@ export type SkillGroup = { group: string; zone: Zone; part: string; why: string;
 type ModeConfig = {
   label: string;
   short: string;
-  glyph: string;
   title: string;
   accent: string;
   /** Horizon glow for the night sky, RGB */
@@ -38,7 +37,6 @@ export const MODES: Record<Mode, ModeConfig> = {
   eng: {
     label: "Engineer",
     short: "ENG",
-    glyph: "⚙",
     title: "Mohammed Hadi: Software Engineer",
     accent: "#7fe0c3",
     glow: [150, 78, 104],
@@ -90,7 +88,6 @@ export const MODES: Record<Mode, ModeConfig> = {
   web: {
     label: "Web Dev",
     short: "WEB",
-    glyph: "</>",
     title: "Mohammed Hadi: Web Developer",
     accent: "#6fd3ff",
     glow: [56, 112, 150],
@@ -148,7 +145,6 @@ export const MODES: Record<Mode, ModeConfig> = {
   bd: {
     label: "BD",
     short: "BD",
-    glyph: "↗",
     title: "Mohammed Hadi: Business Development",
     accent: "#ffa07a",
     glow: [176, 96, 58],

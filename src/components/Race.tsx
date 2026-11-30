@@ -252,8 +252,8 @@ export function Finish() {
           ) : lap.total !== null ? (
             <>
               Your lap {fmtLap(lap.total)}
-              {lap.bestTotal !== null && !lap.newBest && <> · best {fmtLap(lap.bestTotal)}</>}
-              {lap.newBest && <span style={{ color: PURPLE }}> · personal best</span>}
+              {lap.bestTotal !== null && !lap.newBest && <>, best {fmtLap(lap.bestTotal)}</>}
+              {lap.newBest && <span style={{ color: PURPLE }}>, a personal best</span>}
             </>
           ) : (
             "Chequered flag. Thanks for the lap."
