@@ -3,6 +3,7 @@ import { achievements, education, experience, profile, projects, type Project } 
 import { useMode } from "../modes";
 import { ModeSwitch } from "./ModeSwitch";
 import Blueprint from "./Blueprint";
+import HelmetReveal from "./HelmetReveal";
 import HeroCar from "./HeroCar";
 import MediaFigure, { useDissolve } from "./Media";
 import { Finish } from "./Race";
@@ -12,7 +13,7 @@ import { Bullet, Reveal, Section, SectionHeader, Tag } from "./ui";
 
 /* ---------------------------------------------------------------- Hero */
 
-/** Framed portrait that dissolves in, pixel by pixel, like the project media. */
+/** Framed portrait that dissolves in, pixel by pixel; a liquid trail under the cursor puts the helmet on. */
 function Portrait() {
   const dissolve = useDissolve("portrait");
   return (
@@ -26,6 +27,7 @@ function Portrait() {
         decoding="async"
         className="pixel-notch size-full object-cover"
       />
+      <HelmetReveal src="/media/hadi-helmet.webp" />
       <canvas ref={dissolve} aria-hidden="true" className="pixelated pointer-events-none absolute inset-1 size-[calc(100%-0.5rem)]" />
     </div>
   );
