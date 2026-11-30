@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * a WebGL pass thresholds it into a gooey edge with a bit of noise and refraction.
  * No WebGL → the plain photo stays, nothing else changes.
  */
-const MASK = 160;
+const MASK = 200;
 const VERT = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
 const FRAG = `precision mediump float;
 varying vec2 v;
@@ -26,8 +26,6 @@ void main(){
   vec2 g=vec2(texture2D(uMask,v+vec2(e,0.)).r-texture2D(uMask,v-vec2(e,0.)).r,
               texture2D(uMask,v+vec2(0.,e)).r-texture2D(uMask,v-vec2(0.,e)).r);
   vec3 col=texture2D(uHelmet,v-g*.03).rgb;
-  float rim=a-smoothstep(.48,.62,f);
-  col*=1.-rim*.07;
   gl_FragColor=vec4(col*a,a);
 }`;
 
@@ -108,8 +106,9 @@ export default function HelmetReveal({ src }: { src: string }) {
     const ro = new ResizeObserver(size);
     ro.observe(cv);
 
-    const R = MASK * 0.17;
-    const stamp = (x: number, y: number, r = R) => {
+    // Brush is ~60 CSS px whatever the portrait size
+    const brush = () => MASK * Math.min(0.2, Math.max(0.1, 60 / Math.max(1, cv.clientWidth)));
+    const stamp = (x: number, y: number, r = brush()) => {
       const grd = mg.createRadialGradient(x, y, 0, x, y, r);
       grd.addColorStop(0, "rgba(255,255,255,0.9)");
       grd.addColorStop(1, "rgba(255,255,255,0)");
@@ -118,7 +117,7 @@ export default function HelmetReveal({ src }: { src: string }) {
     };
     const trail = (a: [number, number], b: [number, number]) => {
       const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const steps = Math.max(1, Math.ceil(d / (R * 0.3)));
+      const steps = Math.max(1, Math.ceil(d / (brush() * 0.3)));
       for (let i = 1; i <= steps; i++) stamp(a[0] + ((b[0] - a[0]) * i) / steps, a[1] + ((b[1] - a[1]) * i) / steps);
     };
 
@@ -244,5 +243,5 @@ export default function HelmetReveal({ src }: { src: string }) {
     };
   }, [src]);
 
-  return <canvas ref={ref} aria-hidden="true" className="pixel-notch pointer-events-none absolute inset-1 size-[calc(100%-0.5rem)]" />;
+  return <canvas ref={ref} aria-hidden="true" className="pixel-notch pointer-events-none absolute inset-1.5 size-[calc(100%-0.75rem)]" />;
 }

@@ -13,22 +13,27 @@ import { Bullet, Reveal, Section, SectionHeader, Tag } from "./ui";
 
 /* ---------------------------------------------------------------- Hero */
 
-/** Framed portrait that dissolves in, pixel by pixel; a liquid trail under the cursor puts the helmet on. */
+/** The hero's main visual: framed portrait that dissolves in; a liquid trail under the cursor puts the helmet on. */
 function Portrait() {
   const dissolve = useDissolve("portrait");
   return (
-    <div className="pixel-box relative aspect-square overflow-hidden p-1">
+    <div className="pixel-box relative aspect-square w-full overflow-hidden p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
       <img
         src="/media/hadi.webp"
         alt="Mohammed Hadi"
-        width={640}
-        height={640}
+        width={960}
+        height={960}
         fetchPriority="high"
         decoding="async"
         className="pixel-notch size-full object-cover"
       />
       <HelmetReveal src="/media/hadi-helmet.webp" />
-      <canvas ref={dissolve} aria-hidden="true" className="pixelated pointer-events-none absolute inset-1 size-[calc(100%-0.5rem)]" />
+      <canvas ref={dissolve} aria-hidden="true" className="pixelated pointer-events-none absolute inset-1.5 size-[calc(100%-0.75rem)]" />
+      {/* Driver plate, like the on-screen graphics */}
+      <div className="pointer-events-none absolute bottom-4 left-4 flex items-stretch font-display text-sm leading-none sm:text-base">
+        <span className="bg-coral px-2 py-1.5 font-semibold text-ink">44</span>
+        <span className="bg-ink/90 px-2.5 py-1.5 tracking-wide text-fg">HADI</span>
+      </div>
     </div>
   );
 }
@@ -37,28 +42,26 @@ export function Hero() {
   const { mode, cfg } = useMode();
   return (
     <section id="top" className="relative pt-14 pb-[235px] sm:pb-[245px]">
-      <div className="relative mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 sm:py-10  lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-8 lg:px-8">
-        <div className="pixel-box p-5 sm:p-7">
+      <div className="relative mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-10 lg:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+        <div className="mx-auto w-full max-w-[26rem] lg:order-2 lg:max-w-none">
+          <Portrait />
+        </div>
+        <div className="pixel-box p-5 sm:p-8 lg:order-1">
           <ModeSwitch />
-          <h1 className="mt-5 font-display text-[clamp(2.4rem,5.2vw,3.4rem)] leading-[0.95] font-semibold">
+          <h1 className="mt-6 font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-[0.92] font-semibold">
             Mohammed Hadi<span className="text-mint">.</span>
           </h1>
-          <div className="mt-5 grid grid-cols-[96px_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[164px_minmax(0,1fr)] sm:gap-6">
-            <Portrait />
-            <div>
-              <p key={`tag-${mode}`} className="mode-in flex items-center gap-2 font-display text-sm text-mint">
-                <span className="size-2 shrink-0 bg-mint" aria-hidden="true" />
-                Open to internships
-              </p>
-              <p key={`one-${mode}`} className="mode-in mt-2 font-display text-lg leading-snug text-fg sm:text-xl">
-                {cfg.oneLiner}
-              </p>
-              <p key={`role-${mode}`} className="mode-in mt-2 text-[15px] leading-snug text-fg-dim">
-                {cfg.role}
-              </p>
-            </div>
-          </div>
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <p key={`tag-${mode}`} className="mode-in mt-6 flex items-center gap-2 font-display text-sm text-mint">
+            <span className="size-2 shrink-0 bg-mint" aria-hidden="true" />
+            Open to internships
+          </p>
+          <p key={`one-${mode}`} className="mode-in mt-2 max-w-[30ch] font-display text-xl leading-snug text-fg sm:text-2xl">
+            {cfg.oneLiner}
+          </p>
+          <p key={`role-${mode}`} className="mode-in mt-2 text-[15px] leading-snug text-fg-dim sm:text-base">
+            {cfg.role}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-2.5">
             <a href={profile.github} target="_blank" rel="noreferrer" className="pixel-button">
               GitHub
             </a>
@@ -73,7 +76,6 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <Terminal />
       </div>
       <HeroCar />
       {/* The start gantry hangs over the grid slot, just above the track */}
@@ -93,7 +95,7 @@ export function About() {
   return (
     <Section id="about" tone="bg-bg/90">
       <SectionHeader title="About" />
-      <div className="grid items-start gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
         <Reveal>
           <p key={`sum-${mode}`} className="mode-in text-xl leading-relaxed sm:text-[1.4rem] sm:leading-relaxed">
             {cfg.summary}
@@ -102,9 +104,7 @@ export function About() {
             <span className="size-2 bg-mint" aria-hidden="true" />
             Now: {profile.status}
           </p>
-        </Reveal>
-        <Reveal delay={80}>
-          <div className="pixel-box p-5 sm:p-6">
+          <div className="pixel-box mt-8 p-5 sm:p-6">
             <p className="font-display text-sm text-fg-faint">Education</p>
             <h3 className="mt-2 font-display text-xl leading-snug font-semibold">{education.degree}</h3>
             <p className="mt-1 font-display text-amber">{education.school}</p>
@@ -112,6 +112,9 @@ export function About() {
               {education.period}, {education.place}
             </p>
           </div>
+        </Reveal>
+        <Reveal delay={80}>
+          <Terminal />
         </Reveal>
       </div>
     </Section>
