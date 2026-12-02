@@ -143,7 +143,7 @@ export default function MediaFigure({ items, label }: { items: Media[]; label: s
   const many = items.length > 1;
 
   return (
-    <figure className="flex flex-col border-b-2 border-line md:border-r-2 md:border-b-0" aria-roledescription="carousel" aria-label={`${label} media`}>
+    <figure className="ink-panel flex flex-col border-b-2 border-line md:border-r-2 md:border-b-0" aria-roledescription="carousel" aria-label={`${label} media`}>
       <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[22rem] md:flex-1">
         <Slide m={m} />
         <canvas ref={dissolve} aria-hidden="true" className="pixelated pointer-events-none absolute inset-0 size-full" />

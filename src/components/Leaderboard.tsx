@@ -25,7 +25,7 @@ export default function Leaderboard() {
     <dialog
       ref={ref}
       aria-labelledby="lb-title"
-      className="pixel-box m-auto w-[min(26rem,calc(100vw-2rem))] p-0 text-fg backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="ink-panel pixel-box m-auto w-[min(26rem,calc(100vw-2rem))] p-0 text-fg backdrop:bg-black/70 backdrop:backdrop-blur-sm"
       onClick={(e) => e.target === ref.current && ref.current?.close()}
     >
       <div className="flex items-center justify-between border-b-2 border-line bg-ink px-4 py-3">

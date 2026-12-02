@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { Header } from "./components/Header";
 import Leaderboard from "./components/Leaderboard";
 import { ModeDock, ModeTransition } from "./components/ModeSwitch";
-import NightScene from "./components/NightScene";
+import PaddockHero from "./components/PaddockHero";
 import { RaceRail, useLapTimer } from "./components/Race";
-import { About, Achievements, Contact, Experience, Hero, Projects, Stack } from "./components/Sections";
+import { About, Achievements, Contact, Experience, Projects, Stack } from "./components/Sections";
 
 export default function App() {
   useLapTimer();
@@ -22,13 +22,12 @@ export default function App() {
 
   return (
     <>
-      <a href="#about" className="sr-only z-50 bg-mint px-3 py-2 font-display text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      <a href="#about" className="sr-only z-50 bg-mint px-3 py-2 font-display text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
-      <NightScene />
       <Header />
       <main>
-        <Hero />
+        <PaddockHero />
         <About />
         <Experience />
         <Projects />

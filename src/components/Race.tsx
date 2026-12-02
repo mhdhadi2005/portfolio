@@ -71,7 +71,7 @@ export function RaceRail() {
 
   return (
     <>
-      <div aria-hidden="true" className="pointer-events-none fixed top-[72px] right-4 bottom-4 z-30 hidden w-7 min-[1290px]:block">
+      <div aria-hidden="true" className="race-hud pointer-events-none fixed top-[72px] right-4 bottom-4 z-30 hidden w-7 min-[1290px]:block">
         <div
           className="absolute inset-0"
           style={{
@@ -94,8 +94,8 @@ export function RaceRail() {
       </div>
 
       {lap.start !== null && (
-        <div aria-hidden="true" className="pointer-events-none fixed bottom-4 left-4 z-30 hidden w-52 min-[1290px]:block">
-          <div className="pixel-box px-3 py-2.5 font-mono text-[11px]">
+        <div aria-hidden="true" className="race-hud pointer-events-none fixed bottom-4 left-4 z-30 hidden w-52 min-[1290px]:block">
+          <div className="ink-panel pixel-box px-3 py-2.5 font-mono text-[11px]">
             <p className="mb-1.5 flex items-center justify-between font-pixel text-[10px] uppercase">
               <span className="text-fg">Your lap</span>
               <span className="text-[#ff5a4f]">#44</span>

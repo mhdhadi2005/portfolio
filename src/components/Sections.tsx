@@ -1,92 +1,11 @@
 import { useEffect, useState } from "react";
 import { achievements, education, experience, profile, projects, type Project } from "../data";
 import { useMode } from "../modes";
-import { ModeSwitch } from "./ModeSwitch";
 import Blueprint from "./Blueprint";
-import HelmetReveal from "./HelmetReveal";
-import HeroCar from "./HeroCar";
-import MediaFigure, { useDissolve } from "./Media";
+import MediaFigure from "./Media";
 import { Finish } from "./Race";
-import StartLights from "./StartLights";
 import Terminal from "./Terminal";
 import { Bullet, Reveal, Section, SectionHeader, Tag } from "./ui";
-
-/* ---------------------------------------------------------------- Hero */
-
-/** The hero's main visual: framed portrait that dissolves in; a liquid trail under the cursor puts the helmet on. */
-function Portrait() {
-  const dissolve = useDissolve("portrait");
-  return (
-    <div className="pixel-box relative aspect-square w-full overflow-hidden p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-      <img
-        src="/media/hadi.webp"
-        alt="Mohammed Hadi"
-        width={960}
-        height={960}
-        fetchPriority="high"
-        decoding="async"
-        className="pixel-notch size-full object-cover"
-      />
-      <HelmetReveal src="/media/hadi-helmet.webp" />
-      <canvas ref={dissolve} aria-hidden="true" className="pixelated pointer-events-none absolute inset-1.5 size-[calc(100%-0.75rem)]" />
-      {/* Driver plate, like the on-screen graphics */}
-      <div className="pointer-events-none absolute bottom-4 left-4 flex items-stretch font-display text-sm leading-none sm:text-base">
-        <span className="bg-coral px-2 py-1.5 font-semibold text-ink">44</span>
-        <span className="bg-ink/90 px-2.5 py-1.5 tracking-wide text-fg">HADI</span>
-      </div>
-    </div>
-  );
-}
-
-export function Hero() {
-  const { mode, cfg } = useMode();
-  return (
-    <section id="top" className="relative pt-14 pb-[235px] sm:pb-[245px]">
-      <div className="relative mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-10 lg:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
-        <div className="mx-auto w-full max-w-[26rem] lg:order-2 lg:max-w-none">
-          <Portrait />
-        </div>
-        <div className="pixel-box p-5 sm:p-8 lg:order-1">
-          <ModeSwitch />
-          <h1 className="mt-6 font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-[0.92] font-semibold">
-            Mohammed Hadi<span className="text-mint">.</span>
-          </h1>
-          <p key={`tag-${mode}`} className="mode-in mt-6 flex items-center gap-2 font-display text-sm text-mint">
-            <span className="size-2 shrink-0 bg-mint" aria-hidden="true" />
-            Open to internships
-          </p>
-          <p key={`one-${mode}`} className="mode-in mt-2 max-w-[30ch] font-display text-xl leading-snug text-fg sm:text-2xl">
-            {cfg.oneLiner}
-          </p>
-          <p key={`role-${mode}`} className="mode-in mt-2 text-[15px] leading-snug text-fg-dim sm:text-base">
-            {cfg.role}
-          </p>
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            <a href={profile.github} target="_blank" rel="noreferrer" className="pixel-button">
-              GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="pixel-button">
-              LinkedIn
-            </a>
-            <a href={`mailto:${profile.email}`} className="pixel-button">
-              Email
-            </a>
-            <a href={profile.resume} target="_blank" rel="noreferrer" className="pixel-button text-amber">
-              Résumé
-            </a>
-          </div>
-        </div>
-      </div>
-      <HeroCar />
-      {/* The start gantry hangs over the grid slot, just above the track */}
-      <div className="absolute inset-x-0 bottom-[62px] sm:bottom-[104px]">
-        <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8">
-          <StartLights />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------------------------------------------------------------- About */
 
@@ -387,7 +306,7 @@ export function Contact() {
             {cfg.contact}
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${profile.email}`} className="pixel-button !bg-mint text-lg !text-ink">
+            <a href={`mailto:${profile.email}`} className="pixel-button !bg-mint text-lg !text-white">
               {profile.email}
             </a>
             <button type="button" onClick={copy} className="pixel-button cursor-pointer text-peri">

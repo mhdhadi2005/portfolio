@@ -444,7 +444,7 @@ export default function Terminal() {
   };
 
   return (
-    <div ref={rootRef} id="terminal" className="pixel-box flex h-[24rem] flex-col sm:h-[27rem]" onClick={() => inputRef.current?.focus({ preventScroll: true })}>
+    <div ref={rootRef} id="terminal" className="ink-panel pixel-box flex h-[24rem] flex-col sm:h-[27rem]" onClick={() => inputRef.current?.focus({ preventScroll: true })}>
       <div className="flex items-center justify-between gap-3 border-b-2 border-line bg-ink px-3 py-2">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="size-2.5 bg-coral" />

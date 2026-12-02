@@ -48,7 +48,7 @@ export function ModeDock() {
       className={`fixed bottom-4 left-1/2 z-40 -translate-x-1/2 transition-[opacity,transform] duration-300 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
       aria-hidden={!show}
     >
-      <div className="pixel-box flex items-center gap-2 bg-ink/95 px-2 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-sm">
+      <div className="ink-panel pixel-box flex items-center gap-2 bg-ink/95 px-2 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-sm">
         <span className="hidden pl-1 font-display text-sm text-fg-faint sm:inline">View as</span>
         <ModeSwitch compact />
       </div>

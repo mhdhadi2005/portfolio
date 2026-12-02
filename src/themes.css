@@ -1,0 +1,640 @@
+/* =====================================================================
+   Paddock: the whole site is a race programme printed on paper.
+   index.css holds the original pixel tokens; html[data-theme="paddock"] (set in
+   index.html) swaps them for paper and ink. Screens (terminal, code, timing) stay
+   dark as .ink-panel islands.
+   ===================================================================== */
+:root[data-theme="paddock"] {
+  color-scheme: light;
+  --paper: #ebe7de;
+  --grain:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .27 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .14 0 0 0 0 .12 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --color-bg: #ebe7de;
+  --color-ink: #121212;
+  --color-surface: #f4f1ea;
+  --color-line: #cdc7ba;
+  --color-fg: #121212;
+  --color-fg-dim: #46433c;
+  --color-fg-faint: #7a756a;
+  --color-mint: #c50e1a !important;
+  --color-coral: #e3101e;
+  --color-amber: #121212;
+  --color-peri: #2e2b26;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Geist Mono", ui-monospace, monospace;
+  --r-box: 6px;
+  --r-sm: 6px;
+  --r-btn: 6px;
+  background-color: var(--paper);
+  background-image: var(--grain);
+}
+:root[data-theme="paddock"] ::selection {
+  background: #121212;
+  color: var(--paper);
+}
+:root[data-theme="paddock"] :focus-visible {
+  outline-color: #c50e1a;
+}
+
+/* screens on the page: terminal, code panes, timing HUD, dialogs */
+.ink-panel {
+  --color-bg: #0b0b0d;
+  --color-ink: #0e0e11;
+  --color-surface: #141417;
+  --color-line: #2c2c33;
+  --color-fg: #ecebf0;
+  --color-fg-dim: #a6a6b0;
+  --color-fg-faint: #74747d;
+  --color-mint: #ff4a3d;
+  --color-coral: #ff6b5e;
+  --color-amber: #ffc46b;
+  --color-peri: #c8c9d2;
+  color: var(--color-fg);
+}
+
+/* surfaces: the pixel components, re-set as print */
+:root[data-theme="paddock"] .pixel-box {
+  clip-path: none;
+  border-radius: var(--r-box);
+  background: var(--color-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    0 1px 0 rgb(255 255 255 / 0.6);
+}
+:root[data-theme="paddock"] .ink-panel.pixel-box,
+:root[data-theme="paddock"] .ink-panel .pixel-box {
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    0 18px 40px -22px rgb(0 0 0 / 0.55);
+}
+:root[data-theme="paddock"] .pixel-box-amber {
+  box-shadow:
+    inset 0 0 0 1px #121212,
+    inset 4px 0 0 #c50e1a;
+}
+:root[data-theme="paddock"] .pixel-notch {
+  clip-path: none;
+  border-radius: var(--r-sm);
+}
+:root[data-theme="paddock"] .pixelated {
+  image-rendering: auto;
+}
+:root[data-theme="paddock"] .pixel-button {
+  clip-path: none;
+  border-radius: var(--r-btn);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.72rem 1.15rem;
+  color: var(--color-fg);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-fg) 30%, transparent);
+  transition:
+    box-shadow 200ms,
+    background 200ms,
+    color 200ms,
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme="paddock"] .pixel-button:hover {
+  box-shadow: inset 0 0 0 1px var(--color-fg);
+  background: color-mix(in oklab, var(--color-fg) 5%, transparent);
+}
+:root[data-theme="paddock"] .ink-panel .pixel-button {
+  background: rgb(255 255 255 / 0.04);
+}
+:root[data-theme="paddock"] .btn-primary,
+:root[data-theme="paddock"] .\!bg-mint {
+  background: #e3101e !important;
+  box-shadow: 0 10px 26px -14px rgb(227 16 30 / 0.9);
+  color: #fff !important;
+}
+:root[data-theme="paddock"] .btn-primary:hover,
+:root[data-theme="paddock"] .\!bg-mint:hover {
+  background: #c50e1a !important;
+}
+:root[data-theme="paddock"] [aria-label="View this portfolio as"] [aria-checked="true"] {
+  background: #121212 !important;
+  color: var(--paper);
+}
+:root[data-theme="paddock"] .ink-panel [aria-label="View this portfolio as"] [aria-checked="true"] {
+  background: #e3101e !important;
+  color: #fff;
+}
+
+/* sections: paper bands split by a hairline, every other one a shade deeper */
+:root[data-theme="paddock"] section.bg-bg\/90 {
+  background: transparent;
+}
+:root[data-theme="paddock"] section.bg-ink\/90 {
+  background-color: rgb(18 18 18 / 0.035);
+}
+:root[data-theme="paddock"] main > section[id]:not(#top) {
+  border-top: 1px solid var(--color-line);
+}
+
+/* type: the hero's wide black grotesk carries through as section titles */
+:root[data-theme="paddock"] .font-display {
+  font-stretch: 112%;
+}
+:root[data-theme="paddock"] main {
+  counter-reset: sec;
+}
+:root[data-theme="paddock"] main > section[id]:not(#top) h2.font-display {
+  /* sized so the longest title (ACHIEVEMENTS) still fits the column */
+  font-size: clamp(3rem, 7.4vw, 6.6rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  :root[data-theme="paddock"] main > section[id]:not(#top) h2.font-display {
+    font-size: 9.6vw;
+    font-stretch: 105%;
+  }
+}
+/* a race-programme index above each title: 01, 02, ... */
+:root[data-theme="paddock"] main > section[id]:not(#top) h2.font-display::before {
+  counter-increment: sec;
+  content: counter(sec, decimal-leading-zero);
+  display: block;
+  margin-bottom: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0.12em;
+  color: #c50e1a;
+}
+
+/* the strip of track under the #44: asphalt with a kerb */
+.liquid-track {
+  background: linear-gradient(to bottom, #232326, #121212);
+  border-top: 4px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #e3101e 0 26px, #f4f1ea 26px 52px) 4;
+}
+
+/* =====================================================================
+   Hero: paper wall, giant HADI, suit up, dive into the visor, race start
+   ===================================================================== */
+.pd-pin {
+  height: 480svh;
+}
+@media (max-width: 640px) {
+  .pd-pin {
+    height: 400svh;
+  }
+}
+.pd-stage {
+  --pw: min(80svh, 135vw);
+  --fs: min(23vw, 34svh);
+  --ink: #121212;
+  isolation: isolate;
+  background: #ebe7de;
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .pd-stage {
+    --pw: min(80svh, 160vw);
+    --fs: 27vw;
+  }
+}
+.pd-paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 50% 38%, rgb(255 255 255 / 0.55), transparent 70%),
+    var(--grain);
+}
+
+/* the surname, behind the head */
+.pd-name {
+  z-index: 1;
+  top: max(64px, calc(100svh - var(--pw) - var(--fs) * 0.5));
+  font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--fs);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  opacity: var(--name, 1);
+}
+.pd-l {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.04em;
+}
+.pd-l > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: pd-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: inherit;
+}
+@keyframes pd-up {
+  to {
+    transform: none;
+  }
+}
+
+/* the cut-out */
+.pd-photo-wrap {
+  z-index: 2;
+  width: var(--pw);
+  aspect-ratio: 1;
+  transform: translateX(-50%) scale(var(--zoom, 1));
+  transform-origin: 49% 19%;
+  will-change: transform;
+}
+.pd-photo {
+  animation: pd-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes pd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+.pd-photo:has(.helmet-canvas[data-ready]) .pd-base {
+  visibility: hidden;
+}
+.pd-photo:has(.helmet-canvas[data-ready]) .pd-helmet {
+  display: none;
+}
+.pd-helmet {
+  /* no-WebGL fallback: pulled down over the head as you scroll */
+  --edge: calc(var(--helmet, 0) * 120% - 12%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 var(--edge), transparent calc(var(--edge) + 12%));
+  mask-image: linear-gradient(to bottom, #000 var(--edge), transparent calc(var(--edge) + 12%));
+  opacity: min(1, calc(var(--helmet, 0) * 6));
+}
+
+/* corner furniture */
+.pd-corners {
+  z-index: 3;
+  opacity: var(--corners, 1);
+}
+.pd-left,
+.pd-right {
+  animation: pd-fade 0.8s ease-out 1.05s both;
+}
+@keyframes pd-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.pd-num {
+  font-family: "Archivo", ui-sans-serif, sans-serif;
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.pd-blurb {
+  max-width: 34ch;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #3b3934;
+}
+@media (max-width: 640px) {
+  /* on phones the corner text sits over the suit: a soft scrim and a narrower column keep it off the shirt */
+  .pd-corners::before {
+    content: "";
+    position: absolute;
+    inset: -60px 0 0;
+    background: linear-gradient(to bottom, transparent, rgb(8 9 14 / 0.55) 55%, rgb(8 9 14 / 0.75));
+    pointer-events: none;
+  }
+  .pd-corners > div {
+    position: relative;
+  }
+  .pd-blurb {
+    max-width: 21ch;
+    font-size: 11px;
+    color: #f2f0ea;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+  }
+  .pd-num {
+    color: #f4f2ec;
+    text-shadow: 0 2px 14px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* inside the helmet */
+.pd-dark {
+  z-index: 4;
+  background: #05070d;
+  opacity: var(--dark, 0);
+}
+.pd-visor {
+  z-index: 5;
+  overflow: hidden;
+  background: #05070d;
+  opacity: var(--visor, 0);
+}
+/* the helmet-cam photo, sized to cover; lights and HUD are placed in its coordinates */
+.pd-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(100svh * 1.7712));
+  aspect-ratio: 1920 / 1084;
+  transform: translate(-50%, -50%) scale(var(--vs, 1));
+  transform-origin: 49% 52%;
+  filter: blur(var(--blur, 0px));
+}
+.pd-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pd-visor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 78%, #05070d);
+}
+@media (max-aspect-ratio: 1/1) {
+  .pd-frame {
+    width: calc(64svh * 1.7712);
+  }
+  .pd-visor::after {
+    background: linear-gradient(to bottom, #05070d 16svh, transparent 30svh, transparent 70svh, #05070d 84svh);
+  }
+}
+.pd-light {
+  position: absolute;
+  top: 49.18%;
+  width: 0.44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: #ff2a1f;
+  box-shadow:
+    0 0 0.35vw 0.12vw rgb(255 40 30 / 0.95),
+    0 0 1.6vw 0.5vw rgb(255 0 0 / 0.45);
+  opacity: clamp(0, calc(var(--lit, 0) - var(--i)), 1);
+  transition: opacity 80ms;
+}
+.pd-redwash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(16% 14% at 39.8% 49%, rgb(255 30 20 / 0.5), transparent 70%),
+    radial-gradient(30% 22% at 46% 72%, rgb(255 20 10 / 0.28), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: calc(var(--lit, 0) / 5);
+  transition: opacity 120ms;
+}
+.pd-leds {
+  position: absolute;
+  top: 30.5%;
+  left: 49%;
+  display: flex;
+  gap: 0.28%;
+  width: 17%;
+  translate: -50% 0;
+  opacity: var(--visor, 0);
+}
+.pd-leds span {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  --on: clamp(0, calc(var(--rpm, 0) - var(--i)), 1);
+}
+.pd-leds span:nth-child(-n + 5) {
+  background: color-mix(in oklab, #2bea72 calc(var(--on) * 100%), rgb(255 255 255 / 0.1));
+  box-shadow: 0 0 calc(var(--on) * 8px) rgb(43 234 114 / 0.8);
+}
+.pd-leds span:nth-child(n + 6):nth-child(-n + 10) {
+  background: color-mix(in oklab, #ff2f24 calc(var(--on) * 100%), rgb(255 255 255 / 0.1));
+  box-shadow: 0 0 calc(var(--on) * 8px) rgb(255 47 36 / 0.85);
+}
+.pd-leds span:nth-child(n + 11) {
+  background: color-mix(in oklab, #6f7bff calc(var(--on) * 100%), rgb(255 255 255 / 0.1));
+  box-shadow: 0 0 calc(var(--on) * 8px) rgb(111 123 255 / 0.85);
+}
+.pd-readout {
+  position: absolute;
+  top: 34.6%;
+  left: 49%;
+  display: flex;
+  gap: 1.6em;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.62vw, 11px);
+  letter-spacing: 0.14em;
+  color: rgb(255 255 255 / 0.62);
+  opacity: var(--visor, 0);
+}
+.pd-readout b {
+  font-weight: 500;
+  color: #fff;
+}
+.pd-readout .m {
+  color: #ff5a4f;
+}
+.pd-out {
+  z-index: 7;
+  background: var(--paper);
+  opacity: var(--out, 0);
+}
+.pd-stats {
+  z-index: 6;
+  top: 52%;
+  margin: 0;
+}
+.pd-stat {
+  /* rise in, then fly apart at launch */
+  opacity: calc(var(--k, 0) * (1 - var(--launch, 0)));
+  transform: translate(calc(var(--dx, 0) * var(--launch, 0) * 34vw), calc((1 - var(--k, 0)) * 28px)) scale(calc(1 + var(--launch, 0) * 0.5));
+  filter: blur(calc(var(--launch, 0) * 4px));
+}
+.pd-stat-v {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.1ch;
+  font-family: "Archivo", ui-sans-serif, sans-serif;
+  font-size: clamp(2.4rem, 7.2vw, 7rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: #f4f4f6;
+  text-shadow: 0 6px 34px rgb(0 0 0 / 0.55);
+}
+.pd-pre-word {
+  margin-right: 0.12em;
+  font-size: 0.36em;
+  letter-spacing: 0.04em;
+  vertical-align: 0.95em;
+}
+.pd-stat-k {
+  margin: 0.7rem auto 0;
+  max-width: 14ch;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.72);
+}
+@media (max-width: 640px) {
+  .pd-stats {
+    top: 55%;
+    gap: 3vw;
+  }
+  .pd-stat-v {
+    font-size: 10.5vw;
+  }
+  .pd-pre-word {
+  margin-right: 0.12em;
+  font-size: 0.36em;
+  letter-spacing: 0.04em;
+  vertical-align: 0.95em;
+}
+.pd-stat-k {
+    font-size: 9.5px;
+  }
+}
+
+/* a way past the intro for anyone in a hurry */
+.pd-skip {
+  position: absolute;
+  z-index: 8;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  background: rgb(10 10 14 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: calc(1 - var(--launch, 0));
+  animation: pd-fade 0.8s ease-out 1.4s both;
+  transition: background 200ms;
+}
+.pd-skip:hover {
+  background: rgb(10 10 14 / 0.8);
+}
+@media (max-width: 640px) {
+  .pd-skip {
+    left: auto;
+    right: 1rem;
+    translate: none;
+  }
+}
+
+/* phones on their side and short laptop screens: smaller figure, name clear of the head */
+@media (max-height: 560px) and (min-aspect-ratio: 4/3) {
+  .pd-stage {
+    --pw: 74svh;
+    --fs: min(21vw, 30svh);
+  }
+  .pd-name {
+    top: 56px;
+  }
+  .pd-blurb {
+    display: none;
+  }
+  .pd-num {
+    font-size: 2.2rem;
+  }
+  .pd-corners > div {
+    padding-bottom: 0.9rem;
+  }
+}
+
+/* out onto the grid */
+.pd-lede {
+  max-width: 22ch;
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+/* the lap HUD waits until you're out of the helmet */
+.race-hud {
+  transition: opacity 300ms;
+}
+:root[data-hero="paper"] .race-hud,
+:root[data-hero="visor"] .race-hud {
+  opacity: 0;
+}
+
+/* header: paper glass once scrolled, light type only while inside the visor */
+:root[data-theme="paddock"] header.bg-ink\/90 {
+  background-color: rgb(235 231 222 / 0.82);
+  border-color: var(--color-line);
+}
+:root[data-theme="paddock"] header .pixel-notch {
+  background: #121212;
+  color: var(--paper);
+}
+:root[data-hero="visor"] header .text-fg {
+  color: #fff;
+}
+:root[data-hero="visor"] header .text-fg-dim {
+  color: rgb(255 255 255 / 0.72);
+}
+:root[data-hero="visor"] header .text-fg-dim:hover {
+  color: #fff;
+}
+:root[data-hero="visor"] header .pixel-notch {
+  background: #fff;
+  color: #121212;
+}
+
+/* header follows the stage */
+:root[data-hero="paper"] header,
+:root[data-hero="visor"] header {
+  background: transparent !important;
+  border-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-hero="paper"] header .text-fg {
+  color: #121212;
+}
+:root[data-hero="paper"] header .text-fg-dim {
+  color: #55524a;
+}
+:root[data-hero="paper"] header .text-fg-dim:hover {
+  color: #121212;
+}
+:root[data-hero="paper"] header .pixel-notch {
+  background: #121212;
+  color: #ebe7de;
+}
+:root[data-theme="paddock"] header .pixel-button {
+  background: #e3101e;
+  color: #fff;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-l > span,
+  .pd-photo,
+  .pd-left,
+  .pd-right {
+    animation: none;
+    transform: none;
+  }
+}
